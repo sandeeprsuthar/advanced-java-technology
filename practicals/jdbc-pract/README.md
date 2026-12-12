@@ -4,6 +4,12 @@
 
 26 Java programs that cover JDBC step by step, using **MySQL** and a sample `student` table.
 
+## Important notes
+
+- **Run `setup.sql` again.** It now also creates the `users` and `product` tables. Running it again won't delete your existing data.
+- **Set your MySQL password** in `db.properties`, as well as in `DBUtil.java` and `P01_TestConnection.java`.
+- **Logins for P19:** `admin` / `admin123` and `sandeep` / `java@123`.
+
 ## Programs
 
 | # | Program | Topic | Level |
