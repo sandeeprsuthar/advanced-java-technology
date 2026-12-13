@@ -1,0 +1,11 @@
+# Build output and IDE files - Author: sandeeprsuthar
+target/
+*.class
+*.war
+.idea/
+*.iml
+nbproject/private/
+nb-configuration.xml
+nbactions.xml
+.DS_Store
+Thumbs.db
