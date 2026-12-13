@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    J12 - Tag Library Descriptor (TLD).
+    A TLD tells the container: the library's uri, and for every tag its name, the Java class
+    that handles it, whether it has a body, and its attributes.
+    A JSP uses it with:   <%@ taglib prefix="ajt" uri="https://sandeeprsuthar.dev/ajt/tags" %>
+    The container finds this file automatically under WEB-INF and matches the <uri>.
+    Author: sandeeprsuthar
+-->
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_0.xsd"
+        version="3.0">
+
+    <description>AJT custom tags by sandeeprsuthar</description>
+    <tlib-version>1.0</tlib-version>
+    <short-name>ajt</short-name>
+    <uri>https://sandeeprsuthar.dev/ajt/tags</uri>
+
+    <tag>
+        <description>Time-based greeting</description>
+        <name>greet</name>
+        <tag-class>com.sandeeprsuthar.ajt.unit7.tag.GreetTag</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>name</name>
+            <required>false</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+    </tag>
+
+    <tag>
+        <description>Indian money format, optionally in words</description>
+        <name>rupees</name>
+        <tag-class>com.sandeeprsuthar.ajt.unit7.tag.RupeesTag</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>amount</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+            <type>double</type>
+        </attribute>
+        <attribute>
+            <name>words</name>
+            <required>false</required>
+            <rtexprvalue>true</rtexprvalue>
+            <type>boolean</type>
+        </attribute>
+    </tag>
+
+    <tag>
+        <description>Masks phone, email or Aadhaar numbers</description>
+        <name>mask</name>
+        <tag-class>com.sandeeprsuthar.ajt.unit7.tag.MaskTag</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>value</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+        <attribute>
+            <name>type</name>
+            <required>false</required>
+            <rtexprvalue>false</rtexprvalue>
+        </attribute>
+    </tag>
+
+    <tag>
+        <description>Repeats its body; the counter is available as a variable</description>
+        <name>repeat</name>
+        <tag-class>com.sandeeprsuthar.ajt.unit7.tag.RepeatTag</tag-class>
+        <body-content>scriptless</body-content>
+        <attribute>
+            <name>times</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+            <type>int</type>
+        </attribute>
+        <attribute>
+            <name>var</name>
+            <required>false</required>
+            <rtexprvalue>false</rtexprvalue>
+        </attribute>
+    </tag>
+</taglib>
