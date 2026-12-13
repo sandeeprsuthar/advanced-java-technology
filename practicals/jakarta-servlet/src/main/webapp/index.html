@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Unit 6 home page: a static HTML file served by Tomcat's default servlet. Author: sandeeprsuthar -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Practicals | AJT Unit 6</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a class="brand" href="./">AJT Unit 6 - Servlets</a><nav><a href="s07/login">Login</a></nav></header>
+<main>
+<div class="card">
+    <h1>Unit 6 - Servlets</h1>
+    <p class="muted">Jakarta Servlet 6.0 on Apache Tomcat 10.1, MySQL database <code>ajt_unit6</code>.
+        Logins: <b>22IT001 / Student@123</b> &middot; <b>ADMIN001 / Admin@123</b></p>
+    <table>
+        <tr><th>#</th><th>Practical</th><th>Concepts</th><th>Level</th></tr>
+        <tr><td>S01</td><td><a href="s01/hello">Hello servlet</a></td><td>HttpServlet, @WebServlet, doGet, PrintWriter, request parameter</td><td>Basic</td></tr>
+        <tr><td>S02</td><td><a href="s02/lifecycle">Servlet life cycle</a></td><td>constructor, init, service, destroy, loadOnStartup, one object many threads</td><td>Basic</td></tr>
+        <tr><td>S03</td><td><a href="s03/config">web.xml, init and context parameters</a></td><td>Deployment descriptor, ServletConfig, ServletContext</td><td>Intermediate</td></tr>
+        <tr><td>S04</td><td><a href="s04/request-info">Request information</a></td><td>URL parts, headers, parameters, browser detection</td><td>Basic</td></tr>
+        <tr><td>S05</td><td><a href="s05/bmi">GET vs POST</a></td><td>doGet, doPost, BMI calculator, differences</td><td>Basic</td></tr>
+        <tr><td>S06</td><td><a href="s06/register">Student registration</a> (Lab 6) &middot; <a href="s06/students">list</a></td><td>All form controls, validation, duplicates, PBKDF2 password hash, MySQL</td><td>Intermediate</td></tr>
+        <tr><td>S07</td><td><a href="s07/secure/dashboard">Session management</a> (Lab 7)</td><td>HttpSession login, attributes, timeout, recently viewed, invalidate</td><td>Intermediate</td></tr>
+        <tr><td>S08</td><td><a href="s08/preferences">Cookies</a></td><td>Theme, language, remember me, last visit, delete, HttpOnly</td><td>Intermediate</td></tr>
+        <tr><td>S09</td><td><a href="s09/apply">Hidden fields and URL rewriting</a></td><td>3-step internship form, encodeURL</td><td>Intermediate</td></tr>
+        <tr><td>S10</td><td><a href="s10/scopes">Variable scopes with a JavaBean</a></td><td>request, session and application scope</td><td>Intermediate</td></tr>
+        <tr><td>S11</td><td><a href="s11/dispatch">RequestDispatcher</a></td><td>forward vs include vs sendRedirect</td><td>Intermediate</td></tr>
+        <tr><td>S12</td><td><a href="s12/status">Status codes, errors, headers</a></td><td>sendError, error pages, CSV download, Refresh, 503 Retry-After, no-cache</td><td>Advanced</td></tr>
+        <tr><td>S13</td><td><a href="s13/listeners">Events and listeners</a></td><td>Context, session, attribute and request listeners</td><td>Advanced</td></tr>
+        <tr><td>S14</td><td><a href="s14/filters">Servlet filters</a> (Lab 8)</td><td>Encoding, logging, authentication, admin role, rate limiting</td><td>Advanced</td></tr>
+        <tr><td>S15</td><td><a href="s15/upload">File upload and download</a></td><td>@MultipartConfig, Part, type/size checks, streaming</td><td>Advanced</td></tr>
+        <tr><td>S16</td><td><a href="s16/shop">College store cart</a></td><td>Session cart, checkout in one DB transaction, order history</td><td>Real world</td></tr>
+        <tr><td>S17</td><td><a href="api/students">JSON REST API</a> &middot; <a href="api-demo.html">fetch() demo</a></td><td>JSON output, status codes, CORS, rate limit</td><td>Real world</td></tr>
+    </table>
+</div>
+<div class="card">
+    <h2>Web application structure (.war)</h2>
+<pre>unit6-servlets.war
+├── index.html, api-demo.html, css/      static files, served directly
+└── WEB-INF/                              never served to the browser
+    ├── web.xml                           deployment descriptor
+    ├── classes/                          compiled servlets, filters, listeners, db.properties
+    └── lib/                              jar files (MySQL driver)</pre>
+    <p class="muted">Tomcat unpacks the .war in <code>webapps/</code>; the file name becomes the context path <code>/unit6-servlets</code>.</p>
+</div>
+</main>
+<footer>Advanced Java Technology - Unit 6 practicals &middot; sandeeprsuthar</footer>
+</body>
+</html>

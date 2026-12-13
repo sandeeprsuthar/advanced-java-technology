@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- S17 - Calls the JSON API with JavaScript fetch(), like a mobile app or React front end would. Author: sandeeprsuthar -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>S17 API demo | AJT Unit 6</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a class="brand" href="./">AJT Unit 6 - Servlets</a><nav><a href="./">Practicals</a></nav></header>
+<main>
+    <div class="card">
+        <h1>S17 - Calling the REST API from JavaScript</h1>
+        <p>This is a static HTML page. The data comes from <code>/api/students</code> as JSON.</p>
+        <label>Branch filter</label>
+        <select id="branch"><option value="">All</option><option>IT</option><option>CE</option><option>EC</option></select>
+        <button onclick="loadAll()">Load students</button>
+        <button onclick="loadOne()" class="btn secondary">Load id 9999 (404)</button>
+        <p id="status" class="muted"></p>
+        <table id="table"></table>
+        <h2>Raw JSON</h2>
+        <pre id="raw"></pre>
+    </div>
+</main>
+<script>
+    async function call(url) {
+        const res = await fetch(url);
+        const text = await res.text();
+        document.getElementById('status').textContent = 'HTTP ' + res.status + ' - remaining requests this minute: '
+            + (res.headers.get('X-RateLimit-Remaining') ?? '?');
+        document.getElementById('raw').textContent = text;
+        return { ok: res.ok, data: JSON.parse(text) };
+    }
+    async function loadAll() {
+        const b = document.getElementById('branch').value;
+        const r = await call('api/students' + (b ? '?branch=' + b : ''));
+        const t = document.getElementById('table');
+        t.innerHTML = '<tr><th>Id</th><th>Enrollment</th><th>Name</th><th>Branch</th><th>Sem</th></tr>';
+        if (!r.ok) return;
+        for (const s of r.data.students) {
+            const row = t.insertRow();
+            [s.id, s.enrollment, s.fullName, s.branch, s.semester].forEach(v => row.insertCell().textContent = v);  // textContent: no XSS
+        }
+    }
+    async function loadOne() { await call('api/students/9999'); }
+</script>
+</body>
+</html>
